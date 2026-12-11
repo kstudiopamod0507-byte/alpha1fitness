@@ -1,0 +1,6 @@
+{
+  "name": "ALPHA 1 FITNESS",
+  "description": "Strength & conditioning club, elite coaching, membership packages, pro shop, and real-time admin control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

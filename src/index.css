@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --theme-accent: #DC2626;
+  --theme-accent-hover: #B91C1C;
+  --theme-accent-light: #DC2626;
+  --theme-accent-glow: rgba(220, 38, 38, 0.22);
+  --theme-white: #FFFFFF;
+  --theme-bg: #09090B;
+  --theme-card: #121215;
+}
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #09090B;
+  }
+
+  html.dark {
+    background-color: var(--theme-bg);
+    color: var(--theme-white);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Accent Color Overrides (Work seamlessly in both Light & Black modes) */
+[class~="bg-[#DC2626]"] {
+  background-color: var(--theme-accent);
+}
+[class~="hover:bg-[#DC2626]"]:hover {
+  background-color: var(--theme-accent);
+}
+[class~="dark:hover:bg-[#DC2626]"]:hover:is(.dark *) {
+  background-color: var(--theme-accent);
+}
+[class~="hover:bg-[#B91C1C]"]:hover {
+  background-color: var(--theme-accent-hover);
+}
+.group:hover [class~="group-hover:bg-[#B91C1C]"] {
+  background-color: var(--theme-accent-hover);
+}
+[class~="text-[#DC2626]"] {
+  color: var(--theme-accent);
+}
+[class~="text-[#EF4444]"],
+[class~="dark:text-[#EF4444]"]:is(.dark *) {
+  color: var(--theme-accent-light);
+}
+[class~="hover:text-[#EF4444]"]:hover {
+  color: var(--theme-accent-light);
+}
+[class~="border-[#DC2626]"] {
+  border-color: var(--theme-accent);
+}
+[class~="hover:border-[#DC2626]"]:hover {
+  border-color: var(--theme-accent);
+}
+[class~="dark:hover:border-[#DC2626]"]:hover:is(.dark *) {
+  border-color: var(--theme-accent);
+}
+[class~="focus:border-[#DC2626]"]:focus {
+  border-color: var(--theme-accent);
+}
+[class~="accent-[#DC2626]"] {
+  accent-color: var(--theme-accent);
+}
+
+/* Custom Black-Mode Background & Light Ink Overrides (Scoped strictly to .dark) */
+html.dark [class~="dark:bg-[#09090B]"] {
+  background-color: var(--theme-bg);
+}
+html.dark [class~="dark:bg-[#121215]"],
+html.dark [class~="dark:bg-[#0F0F13]"],
+html.dark [class~="dark:bg-[#141418]"] {
+  background-color: var(--theme-card);
+}
+html.dark [class~="dark:text-white"] {
+  color: var(--theme-white);
+}
+html.dark [class~="dark:hover:text-white"]:hover {
+  color: var(--theme-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
